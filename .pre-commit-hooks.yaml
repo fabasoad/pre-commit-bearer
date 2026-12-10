@@ -5,6 +5,16 @@
   entry: src/main.sh "bearer-sast"
   language: script
   pass_filenames: false
+  types_or:
+    - go
+    - java
+    - javascript
+    - jsx
+    - php
+    - python
+    - ruby
+    - ts
+    - tsx
   verbose: true
 
 - id: bearer-secrets
@@ -15,4 +25,5 @@
   entry: src/main.sh "bearer-secrets"
   language: script
   pass_filenames: false
+  types: [text]
   verbose: true
