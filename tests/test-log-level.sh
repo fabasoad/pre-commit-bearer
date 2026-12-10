@@ -59,10 +59,10 @@ test_log_level_env_var() {
 
 main() {
   printf "\nTesting %s...\n" "$(basename "$0")"
-  test_log_level_param_precedence "scan-secrets" "info" "debug" "false"
-  test_log_level_param_precedence "scan-secrets" "debug" "info" "true"
-  test_log_level_env_var "scan-secrets" "debug" "true"
-  test_log_level_env_var "scan-secrets" "info" "false"
+  test_log_level_param_precedence "bearer-secrets" "info" "debug" "false"
+  test_log_level_param_precedence "bearer-secrets" "debug" "info" "true"
+  test_log_level_env_var "bearer-secrets" "debug" "true"
+  test_log_level_env_var "bearer-secrets" "info" "false"
   printf "[PASS] Total 4 tests passed\n"
 }
 

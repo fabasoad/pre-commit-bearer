@@ -59,10 +59,10 @@ test_log_color_env_var() {
 
 main() {
   printf "\nTesting %s...\n" "$(basename "$0")"
-  test_log_color_param_precedence "scan-secrets" "true" "false" "true"
-  test_log_color_param_precedence "scan-secrets" "false" "true" "false"
-  test_log_color_env_var "scan-secrets" "true"
-  test_log_color_env_var "scan-secrets" "false"
+  test_log_color_param_precedence "bearer-secrets" "true" "false" "true"
+  test_log_color_param_precedence "bearer-secrets" "false" "true" "false"
+  test_log_color_env_var "bearer-secrets" "true"
+  test_log_color_env_var "bearer-secrets" "false"
   printf "[PASS] Total 4 tests passed\n"
 }
 
