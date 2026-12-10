@@ -59,9 +59,9 @@ test_bearer_version_env_var() {
 
 main() {
   printf "\nTesting %s...\n" "$(basename "$0")"
-  test_bearer_version_param_precedence "scan-secrets" "1.51.0" "1.51.1" "1.51.0"
-  test_bearer_version_param_precedence "scan-secrets" "1.51.1" "1.51.0" "1.51.1"
-  test_bearer_version_env_var "scan-secrets" "1.51.0"
+  test_bearer_version_param_precedence "bearer-secrets" "1.51.0" "1.51.1" "1.51.0"
+  test_bearer_version_param_precedence "bearer-secrets" "1.51.1" "1.51.0" "1.51.1"
+  test_bearer_version_env_var "bearer-secrets" "1.51.0"
   printf "[PASS] Total 3 tests passed\n"
 }
 
