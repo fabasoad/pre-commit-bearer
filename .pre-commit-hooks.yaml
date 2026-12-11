@@ -5,6 +5,7 @@
   entry: src/main.sh "bearer-sast"
   language: script
   pass_filenames: false
+  require_serial: true
   types_or:
     - go
     - java
@@ -25,5 +26,6 @@
   entry: src/main.sh "bearer-secrets"
   language: script
   pass_filenames: false
+  require_serial: true
   types: [text]
   minimum_pre_commit_version: "2.9.0"
