@@ -1,7 +1,9 @@
 ---
 - id: bearer-sast
   name: Scan SAST
-  description: Detects various security risks and vulnerabilities in the code
+  description: |
+    Detects various security risks and vulnerabilities in the code using
+    the Bearer SAST scanner
   entry: src/main.sh "bearer-sast"
   language: script
   pass_filenames: false
@@ -20,8 +22,9 @@
 - id: bearer-secrets
   name: Scan Secrets
   description: |
-    Checks for common secret patterns such as keys, tokens, and passwords using
-    the popular Gitleaks library
+    Checks for common secret patterns such as keys, tokens, and passwords
+    using the Bearer secrets scanner, which is powered by the Gitleaks
+    library
   entry: src/main.sh "bearer-secrets"
   language: script
   pass_filenames: false
