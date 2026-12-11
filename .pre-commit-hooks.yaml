@@ -15,7 +15,7 @@
     - ruby
     - ts
     - tsx
-  verbose: true
+  minimum_pre_commit_version: "2.9.0"
 
 - id: bearer-secrets
   name: Scan Secrets
@@ -26,4 +26,4 @@
   language: script
   pass_filenames: false
   types: [text]
-  verbose: true
+  minimum_pre_commit_version: "2.9.0"
