@@ -1,5 +1,12 @@
 #!/usr/bin/env sh
 
+_fetch_latest_version() {
+  curl -s "https://api.github.com/repos/${_UPSTREAM_FULL_REPO_NAME}/releases/latest" \
+    | grep '"tag_name":' \
+    | sed -E 's/.*"([^"]+)".*/\1/' \
+    | sed 's/v//'
+}
+
 install() {
   fabasoad_log "debug" "Verifying Bearer installation"
   if command -v bearer &> /dev/null; then
@@ -13,17 +20,32 @@ install() {
       fabasoad_log "error" "${err_msg}"
       exit 1
     fi
-    bearer_path="${CONFIG_CACHE_APP_BIN_DIR}/bearer"
+    version="${PRE_COMMIT_BEARER_BEARER_VERSION}"
+    if [ "${version}" = "latest" ]; then
+      version="$(_fetch_latest_version)"
+    fi
+    if [ -z "${version}" ]; then
+      fabasoad_log "error" "Failed to fetch the latest Bearer version."
+      exit 1
+    fi
+    # Cache file name is keyed by version, so that a binary cached for one
+    # Bearer version is never reused when another version is requested
+    bearer_path="${CONFIG_CACHE_APP_BIN_DIR}/bearer-${version}"
     mkdir -p "${CONFIG_CACHE_APP_BIN_DIR}"
     if [ -f "${bearer_path}" ]; then
       fabasoad_log "debug" "Bearer is found at ${bearer_path}. Installation skipped"
     else
-      fabasoad_log "debug" "Bearer is not found. Downloading ${PRE_COMMIT_BEARER_BEARER_VERSION} version:"
-      if [ "${PRE_COMMIT_BEARER_BEARER_VERSION}" = "latest" ]; then
-        curl -sfL "https://raw.githubusercontent.com/${_UPSTREAM_FULL_REPO_NAME}/main/contrib/install.sh" | sh -s -- -b "${CONFIG_CACHE_APP_BIN_DIR}" >&2
-      else
-        curl -sfL "https://raw.githubusercontent.com/${_UPSTREAM_FULL_REPO_NAME}/main/contrib/install.sh" | sh -s -- -b "${CONFIG_CACHE_APP_BIN_DIR}" "v${PRE_COMMIT_BEARER_BEARER_VERSION}" >&2
+      fabasoad_log "debug" "Bearer is not found. Downloading ${version} version:"
+      # The installer always installs the binary as "bearer", so remove any
+      # stale copy first and rename the installed binary to the
+      # version-keyed cache path afterwards
+      rm -f "${CONFIG_CACHE_APP_BIN_DIR}/bearer"
+      curl -sfL "https://raw.githubusercontent.com/${_UPSTREAM_FULL_REPO_NAME}/main/contrib/install.sh" | sh -s -- -b "${CONFIG_CACHE_APP_BIN_DIR}" "v${version}" >&2
+      if [ ! -f "${CONFIG_CACHE_APP_BIN_DIR}/bearer" ]; then
+        fabasoad_log "error" "Failed to download Bearer ${version} version."
+        exit 1
       fi
+      mv "${CONFIG_CACHE_APP_BIN_DIR}/bearer" "${bearer_path}"
       fabasoad_log "debug" "Downloading completed"
     fi
   fi

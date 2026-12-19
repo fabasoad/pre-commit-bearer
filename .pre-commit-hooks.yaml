@@ -1,6 +1,6 @@
 ---
 - id: bearer-sast
-  name: Scan SAST
+  name: Bearer SAST
   description: |
     Detects various security risks and vulnerabilities in the code using
     the Bearer SAST scanner
@@ -21,7 +21,7 @@
   minimum_pre_commit_version: "2.9.0"
 
 - id: bearer-secrets
-  name: Scan Secrets
+  name: Bearer Secrets
   description: |
     Checks for common secret patterns such as keys, tokens, and passwords
     using the Bearer secrets scanner, which is powered by the Gitleaks
