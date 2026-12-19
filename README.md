@@ -30,8 +30,11 @@
 ## How it works?
 
 At first hook tries to use globally installed `bearer` tool. And if it doesn't exist
-then hook installs `bearer` into a `.fabasoad/pre-commit-bearer` temporary directory
-that will be removed after scanning is completed.
+then hook installs `bearer-<version>` into a `.fabasoad/pre-commit-bearer`
+temporary directory that will be removed after scanning is completed. Cached
+files are keyed by version, so requesting another
+[Bearer version](#bearer-version) downloads that version instead of reusing a
+stale cache.
 
 ## Prerequisites
 
@@ -188,8 +191,9 @@ not globally installed, otherwise globally installed `bearer` takes precedence.
 With this parameter you can choose either to keep cache directory (`.fabasoad/pre-commit-bearer`),
 or to remove it. By default, it removes cache directory. With `false` parameter
 cache directory will not be removed which means that if `bearer` is not installed
-globally every subsequent run won't download `bearer` again. Don't forget to add
-cache directory into the `.gitignore` file.
+globally every subsequent run won't download `bearer` again, as long as the
+requested version does not change. Don't forget to add cache directory into the
+`.gitignore` file.
 
 - Parameter name: `--clean-cache`
 - Environment variable: `PRE_COMMIT_BEARER_CLEAN_CACHE`
